@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Choose Wisely 😏</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 35px;
+      border-radius: 20px;
+      width: 320px;
+      text-align: center;
+      position: relative;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 12px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 25px;
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s;
+    }
+
+    .arrow {
+      position: absolute;
+      left: -40px;
+      font-size: 2rem;
+      animation: moveArrow 2s infinite;
+    }
+
+    @keyframes moveArrow {
+      0% { top: 90px; }
+      33% { top: 140px; }
+      66% { top: 190px; }
+      100% { top: 90px; }
+    }
+
+    #good {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.2rem;
+    }
+
+    .heart {
+      font-size: 2.5rem;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="arrow">👉</div>
+
+    <h2>Which year do you want to marry me? 💍</h2>
+
+    <button class="wrong">a) 2027</button>
+    <button class="wrong">b) 2028</button>
+    <button class="wrong">c) 2029</button>
+    <button onclick="goodDecision()">d) 2030</button>
+
+    <div id="good">
+      Good decision baby 😘❤️
+      <div class="heart">❤️</div>
+    </div>
+  </div>
+
+  <script>
+    const wrongButtons = document.querySelectorAll(".wrong");
+
+    wrongButtons.forEach(btn => {
+      btn.addEventListener("mouseenter", () => {
+        const x = Math.random() * 400 - 200;
+        const y = Math.random() * 400 - 200;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+    });
+
+    function goodDecision() {
+      document.getElementById("good").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
